@@ -5,7 +5,8 @@ REPO_URL="${STS_COACH_REPO_URL:-https://github.com/ericfode/slay-the-spire-run-c
 BRANCH="${STS_COACH_BRANCH:-main}"
 HERMES_HOME_DIR="${HERMES_HOME:-$HOME/.hermes}"
 DEST="$HERMES_HOME_DIR/skills/gaming/slay-the-spire-run-coach"
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd || pwd)"
+SCRIPT_PATH="${BASH_SOURCE:-$0}"
+SCRIPT_DIR="$(cd "$(dirname "$SCRIPT_PATH")" 2>/dev/null && pwd || pwd)"
 LOCAL_SRC="$SCRIPT_DIR/slay-the-spire-run-coach"
 TMP_DIR=""
 
