@@ -1,0 +1,94 @@
+{
+  "acts": ["ACT.UNDERDOCKS"],
+  "ascension": 0,
+  "build_id": "synthetic-test",
+  "game_mode": "standard",
+  "killed_by_encounter": "ENCOUNTER.SAMPLE_BOSS",
+  "killed_by_event": "NONE.NONE",
+  "map_point_history": [
+    [
+      {
+        "map_point_type": "monster",
+        "rooms": [
+          {
+            "model_id": "ENCOUNTER.SAMPLE_NORMAL",
+            "monster_ids": ["MONSTER.SAMPLE"],
+            "room_type": "monster",
+            "turns_taken": 3
+          }
+        ],
+        "player_stats": [
+          {
+            "player_id": 1,
+            "current_gold": 25,
+            "current_hp": 62,
+            "max_hp": 70,
+            "damage_taken": 8,
+            "gold_gained": 25,
+            "gold_lost": 0,
+            "gold_spent": 0,
+            "gold_stolen": 0,
+            "hp_healed": 0,
+            "max_hp_gained": 0,
+            "max_hp_lost": 0,
+            "card_choices": [
+              {"card": {"id": "CARD.POMMEL_STRIKE"}, "was_picked": true},
+              {"card": {"id": "CARD.SKIP_ME"}, "was_picked": false}
+            ],
+            "cards_gained": [{"id": "CARD.POMMEL_STRIKE"}]
+          }
+        ]
+      },
+      {
+        "map_point_type": "boss",
+        "rooms": [
+          {
+            "model_id": "ENCOUNTER.SAMPLE_BOSS",
+            "monster_ids": ["MONSTER.SAMPLE_BOSS"],
+            "room_type": "boss",
+            "turns_taken": 8
+          }
+        ],
+        "player_stats": [
+          {
+            "player_id": 1,
+            "current_gold": 25,
+            "current_hp": 0,
+            "max_hp": 70,
+            "damage_taken": 62,
+            "gold_gained": 0,
+            "gold_lost": 0,
+            "gold_spent": 0,
+            "gold_stolen": 0,
+            "hp_healed": 0,
+            "max_hp_gained": 0,
+            "max_hp_lost": 0,
+            "potion_used": []
+          }
+        ]
+      }
+    ]
+  ],
+  "modifiers": [],
+  "platform_type": "test",
+  "players": [
+    {
+      "id": 1,
+      "character": "CHARACTER.IRONCLAD",
+      "max_potion_slot_count": 3,
+      "potions": [{"id": "POTION.FIRE_POTION", "slot_index": 0}],
+      "relics": [{"floor_added_to_deck": 1, "id": "RELIC.BURNING_BLOOD"}],
+      "deck": [
+        {"floor_added_to_deck": 1, "id": "CARD.STRIKE_IRONCLAD"},
+        {"floor_added_to_deck": 1, "id": "CARD.DEFEND_IRONCLAD"},
+        {"floor_added_to_deck": 2, "id": "CARD.POMMEL_STRIKE"}
+      ]
+    }
+  ],
+  "run_time": 300,
+  "schema_version": 1,
+  "seed": "synthetic",
+  "start_time": 1800000000,
+  "was_abandoned": false,
+  "win": false
+}
