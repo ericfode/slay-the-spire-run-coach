@@ -64,6 +64,46 @@ python3 scripts/analyze_sts_runs.py --path /path/to/history --json
 python3 scripts/analyze_sts_runs.py --path /path/to/history --recent 20
 ```
 
+## Static Forensics Website
+
+For a richer local dashboard, prefer the **deep choice-impact** generator:
+
+```bash
+python3 ~/.hermes/skills/gaming/slay-the-spire-run-coach/scripts/generate_sts_deep_forensics_site.py \
+  --path "$HOME/Library/Application Support/Steam/userdata/<steam-user-id>/2868840/remote/profile1/saves/history" \
+  --out "$HOME/.hermes/gateway-scratch/sts-save-forensics"
+
+cd "$HOME/.hermes/gateway-scratch/sts-save-forensics"
+python3 -m http.server 8765 --bind 127.0.0.1
+# Open http://127.0.0.1:8765/
+```
+
+The deep website writes `index.html`, `data.json`, and `manifest.json`. It is interpretation-first: briefing cards, a **Last Run / advice replay** counterfactual panel, leverage points, decision chains, run autopsies, offer-relative choice-impact tables, death clusters, and a demoted evidence appendix. Use this when the user asks what their choices appear to be doing to runs, or what likely changes if they actually take the generated advice.
+
+The older ledger-style generator remains available at `scripts/generate_sts_forensics_site.py` when raw forensics are preferred.
+
+Keep all claims evidence-first and non-causal unless the save data actually supports the causal conclusion. “Impact” in this dashboard means observed association in local run history, usually conditional on being offered an option or reaching a decision point.
+
+## STS2 Wiki Cache
+
+This skill carries a compact STS2 wiki cache:
+
+```text
+references/sts2-wiki-cache.md
+references/sts2-wiki-cache.json
+scripts/update_sts2_wiki_cache.py
+```
+
+Before contextualizing STS2 cards, relics, potions, enemy/death encounters, or Rest Site choices, consult the cache rather than relying on remembered text. The JSON file indexes save IDs such as `RELIC.MINIATURE_TENT` and `QUEEN_BOSS` to wiki entries.
+
+Important campfire rule: **Miniature Tent** says “You may choose any number of options at Rest Site.” If a run owns `RELIC.MINIATURE_TENT` from floor `F`, do not interpret later campfires as a single Rest-vs-Smith opportunity cost. Scope forced-rest/campfire-debt claims to floors before `F`, or rewrite them as “did the player exploit all available campfire actions?”
+
+Refresh after STS2 updates:
+
+```bash
+python3 ~/.hermes/skills/gaming/slay-the-spire-run-coach/scripts/update_sts2_wiki_cache.py
+```
+
 ## Default Save Locations
 
 The analyzer searches common local locations automatically.
@@ -97,7 +137,8 @@ Windows and Linux users can pass `--path` if auto-discovery misses their install
 1. **Locate run files.** Prefer auto-discovery first. If it fails, ask the user to locate their Steam userdata directory or export a run-history folder.
 2. **Run the analyzer.** Capture the report and, when useful, rerun with `--json` for exact metrics.
 3. **Separate wins, losses, and abandons.** Do not compare abandoned floor-2 starts to full losses as if they were equivalent.
-4. **Compare normalized metrics.** Especially:
+4. **Consult the STS2 wiki cache before interpreting IDs.** For STS2 saves, resolve notable cards/relics/potions through `references/sts2-wiki-cache.json` / `.md`, especially when a relic changes the normal meaning of a decision surface.
+5. **Compare normalized metrics.** Especially:
    - potions used per floor;
    - final potions held on death;
    - gold spent per floor;
@@ -105,10 +146,11 @@ Windows and Linux users can pass `--path` if auto-discovery misses their install
    - Strike/Defend cards remaining per character/player;
    - elite count in Act 1 and total elite count;
    - shop count and actual spend;
-   - card pick rate and deck size.
-5. **Find death clusters.** Common repeated death encounters/floors reveal the danger window.
-6. **Turn metrics into hypotheses, not commandments.** Example: “You often die in early Act 2 while holding potions; likely leak is potion timing,” not “always use potions immediately.”
-7. **Give a next-run protocol.** Keep it short enough to use during play.
+   - card pick rate and deck size;
+   - effective campfire tax after relic-context adjustments, not just raw heals/mends.
+6. **Find death clusters.** Common repeated death encounters/floors reveal the danger window.
+7. **Turn metrics into hypotheses, not commandments.** Example: “You often die in early Act 2 while holding potions; likely leak is potion timing,” not “always use potions immediately.”
+8. **Give a next-run protocol.** Keep it short enough to use during play.
 
 ## Interpretation Heuristics
 
@@ -198,7 +240,7 @@ When presenting results, prefer this format:
 3. **Treating STS1 and STS2 schemas as identical.** They are not. The analyzer is permissive, but some fields may be absent.
 4. **Using only final decks.** Final decks tell you what survived, not every decision. Prefer map/floor history when available.
 5. **Ignoring held potions on death.** This is often the cleanest behavioral leak because it has almost no theorycraft ambiguity.
-6. **Giving card-tier advice without context.** A “good” card can still be a bad pick into the next three floors.
+7. **Campfire relic category errors.** In STS2, relics such as Miniature Tent can change the action economy of Rest Sites. Do not call every heal/mend a missed smith: if all-options context is active and smith/upgrades also happened, record it as recovery-plus-conversion. The raw counter can stay in evidence, but the coaching claim must use the effective opportunity cost.
 
 ## Verification Checklist
 

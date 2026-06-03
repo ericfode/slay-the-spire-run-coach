@@ -2,7 +2,7 @@
 
 A portable [Hermes Agent](https://hermes-agent.nousresearch.com/docs) skill for analyzing local **Slay the Spire** and **Slay the Spire 2** run-history files and turning them into grounded play-improvement advice.
 
-The package includes a dependency-free Python analyzer that reads local run logs and reports patterns like:
+The package includes dependency-free Python tools that read local run logs and report patterns like:
 
 - win/loss/abandon rate;
 - common death encounters;
@@ -12,7 +12,9 @@ The package includes a dependency-free Python analyzer that reads local run logs
 - Strike/Defend cards remaining;
 - elite/pathing pressure;
 - deck-size and draft signals;
-- a short next-run protocol.
+- a short next-run protocol;
+- a static choice-impact dashboard with last-run replay;
+- STS2 wiki-cache context for observed enemies, potions, relics, cards, and Rest Site rules.
 
 It does **not** modify game saves. It only reads JSON-like run-history files.
 
@@ -75,6 +77,21 @@ JSON output for automation:
 python3 ~/.hermes/skills/gaming/slay-the-spire-run-coach/scripts/analyze_sts_runs.py --json
 ```
 
+## Generate the deep dashboard
+
+The richer static site writes `index.html`, `data.json`, and `manifest.json` and includes the choice-impact briefing, last-run replay, run autopsy lab, death clusters, and STS2 wiki-cache context:
+
+```bash
+python3 ~/.hermes/skills/gaming/slay-the-spire-run-coach/scripts/generate_sts_deep_forensics_site.py \
+  --path "/path/to/runs-or-history" \
+  --out "$HOME/.hermes/gateway-scratch/sts-save-forensics"
+
+cd "$HOME/.hermes/gateway-scratch/sts-save-forensics"
+python3 -m http.server 8765 --bind 127.0.0.1
+```
+
+Open `http://127.0.0.1:8765/`.
+
 ## Common run-history locations
 
 ### Slay the Spire 2 / Steam appid `2868840`
@@ -105,8 +122,9 @@ This repository contains **no personal run-history data** — only the analyzer,
 ## Development smoke test
 
 ```bash
-python3 -m py_compile slay-the-spire-run-coach/scripts/analyze_sts_runs.py
+python3 -m py_compile slay-the-spire-run-coach/scripts/*.py
 python3 slay-the-spire-run-coach/scripts/analyze_sts_runs.py --path samples --json > /tmp/sts-report.json
+python3 slay-the-spire-run-coach/scripts/generate_sts_deep_forensics_site.py --path samples --out /tmp/sts-dashboard-smoke
 python3 tests/test_analyzer_sample.py
 ```
 
